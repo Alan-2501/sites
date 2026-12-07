@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "475b6c03d5bc140119a91caf225b8557",
+    "content-hash": "9d24ff6a4b1c3bb394825c2608309915",
     "packages": [
         {
             "name": "brick/math",
@@ -3364,6 +3364,39 @@
                 "source": "https://github.com/bobthecow/psysh/tree/v0.12.24"
             },
             "time": "2026-06-29T15:41:09+00:00"
+        },
+        {
+            "name": "pull/sites",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "modules/sites",
+                "reference": "ac46af4151ffaf276046f2c6141a082550f0b97a"
+            },
+            "require": {
+                "php": "^8.3"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "App\\Sites\\SitesServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "App\\Sites\\": ""
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Sites and departments module.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "radebatz/type-info-extras",
