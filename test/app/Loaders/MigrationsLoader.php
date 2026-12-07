@@ -2,15 +2,12 @@
 
 namespace App\Loaders;
 
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\File;
 
 class MigrationsLoader
 {
-    use FindsModuleDirectories;
-
     public function __construct(
-        private readonly Application $app,
+        private readonly ModuleDirectories $directories,
         private readonly ModelsLoader $models,
     ) {}
 
@@ -22,7 +19,7 @@ class MigrationsLoader
         $conventions = (require __DIR__.'/config.php')['migrations'];
         $files = [];
 
-        foreach ($this->directories() as $directory) {
+        foreach ($this->directories->all() as $directory) {
             foreach ($conventions as $convention) {
                 array_push($files, ...File::glob($directory.DIRECTORY_SEPARATOR.$convention.'/*_*.php'));
             }

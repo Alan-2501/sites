@@ -10,6 +10,9 @@ class LoadersServiceProvider extends ServiceProvider
     {
         // Shared, so the discovered models and relations can be inspected later
         $this->app->singleton(ModelsLoader::class);
+
+        // Shared, so app/ and the module packages are scanned once per request
+        $this->app->singleton(ModuleDirectories::class);
     }
 
     public function boot(ModelsLoader $models, MigrationsLoader $migrations, RoutesLoader $routes): void
