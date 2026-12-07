@@ -2,15 +2,25 @@
 
 namespace App\Loaders;
 
+use Illuminate\Foundation\Application;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-trait FindsModuleDirectories
+class ModuleDirectories
 {
+    /** @var list<string>|null found once and shared by the loaders */
+    private ?array $directories = null;
+
+    public function __construct(private readonly Application $app) {}
+
     // Every directory under app/, shallowest first
-    private function directories(): array
+    public function all(): array
     {
-        return collect(Finder::create()->directories()->in($this->app->path()))
+        if ($this->directories !== null) {
+            return $this->directories;
+        }
+
+        return $this->directories = collect(Finder::create()->directories()->in($this->app->path()))
             ->sortBy(fn (SplFileInfo $directory): array => [
                 substr_count($directory->getRelativePathname(), DIRECTORY_SEPARATOR),
                 $directory->getRelativePathname(),
