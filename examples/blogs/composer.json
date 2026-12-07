@@ -1,0 +1,24 @@
+{
+    "name": "pull/blogs",
+    "type": "library",
+    "license": "proprietary",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.3",
+        "pull/support": "1.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Pull\\Blogs\\": "src/",
+            "Pull\\Blogs\\Swagger\\": "swagger/",
+            "Pull\\Blogs\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Pull\\Blogs\\BlogsServiceProvider"
+            ]
+        }
+    }
+}

@@ -1,0 +1,267 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Sites — entorno de prueba",
+        "description": "1. Elegí el tenant en **Servers** (por defecto `acme`).\n2. Ejecutá **POST /api/login** (ana@example.com o beto@example.com, clave `password`) y copiá el `token`.\n3. Botón **Authorize**: pegá el token en `bearerAuth` y el slug o id de tu sede en `activeSite`.\n\nAna tiene `evergreen-works` y `greenhouse-north`. Beto tiene `cordillera-brewing-co`.",
+        "version": "test"
+    },
+    "servers": [
+        {
+            "url": "http://{tenant}.localhost:8010",
+            "description": "Dominio del tenant",
+            "variables": {
+                "tenant": {
+                    "default": "acme",
+                    "description": "Id del tenant (php artisan tenants:list)"
+                }
+            }
+        }
+    ],
+    "paths": {
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Auth (prueba)"
+                ],
+                "summary": "Obtener un token (solo existe en este proyecto de prueba)",
+                "operationId": "test.login",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "example": "ana@example.com"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password"
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "password"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "Token, usuario y sus sedes"
+                    },
+                    "422": {
+                        "description": "Credenciales inválidas"
+                    }
+                }
+            }
+        },
+        "/api/sites": {
+            "post": {
+                "tags": [
+                    "Sites"
+                ],
+                "summary": "Crear una sede (onboarding: no requiere sede activa)",
+                "operationId": "sites.store",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "Planta Norte"
+                                    },
+                                    "slug": {
+                                        "type": "string",
+                                        "example": "planta-norte"
+                                    },
+                                    "is_active": {
+                                        "type": "boolean",
+                                        "example": true
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "slug"
+                                ]
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "Sede creada y asignada al usuario"
+                    },
+                    "401": {
+                        "description": "Sin token"
+                    },
+                    "422": {
+                        "description": "Validación (por ejemplo, slug repetido)"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ]
+            },
+            "get": {
+                "tags": [
+                    "Sites"
+                ],
+                "summary": "Listar las sedes activas del usuario",
+                "operationId": "sites.index",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK (paginado de a 15)"
+                    },
+                    "401": {
+                        "description": "Sin token"
+                    },
+                    "403": {
+                        "description": "La sede activa no pertenece al usuario"
+                    },
+                    "422": {
+                        "description": "Falta X-Active-Site, o la sede no existe o está inactiva"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": [],
+                        "activeSite": []
+                    }
+                ]
+            }
+        },
+        "/api/sites/{site}": {
+            "get": {
+                "tags": [
+                    "Sites"
+                ],
+                "summary": "Ver una sede (debe ser la sede activa)",
+                "operationId": "sites.show",
+                "parameters": [
+                    {
+                        "name": "site",
+                        "in": "path",
+                        "description": "Slug o id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "evergreen-works"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK"
+                    },
+                    "403": {
+                        "description": "La sede activa no pertenece al usuario"
+                    },
+                    "404": {
+                        "description": "La sede de la URL no es la sede activa"
+                    },
+                    "422": {
+                        "description": "Falta X-Active-Site, o la sede no existe o está inactiva"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": [],
+                        "activeSite": []
+                    }
+                ]
+            }
+        },
+        "/api/sites/{site}/departments": {
+            "get": {
+                "tags": [
+                    "Sites"
+                ],
+                "summary": "Listar los departamentos activos de la sede activa",
+                "operationId": "sites.departments.index",
+                "parameters": [
+                    {
+                        "name": "site",
+                        "in": "path",
+                        "description": "Slug o id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "evergreen-works"
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK (paginado de a 15)"
+                    },
+                    "403": {
+                        "description": "La sede activa no pertenece al usuario"
+                    },
+                    "404": {
+                        "description": "La sede de la URL no es la sede activa"
+                    },
+                    "422": {
+                        "description": "Falta X-Active-Site, o la sede no existe o está inactiva"
+                    }
+                },
+                "security": [
+                    {
+                        "bearerAuth": [],
+                        "activeSite": []
+                    }
+                ]
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer"
+            },
+            "activeSite": {
+                "type": "apiKey",
+                "description": "Slug o id de la sede activa. Debe pertenecer al usuario.",
+                "name": "X-Active-Site",
+                "in": "header"
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Auth (prueba)",
+            "description": "Auth (prueba)"
+        },
+        {
+            "name": "Sites",
+            "description": "Sites"
+        }
+    ]
+}
