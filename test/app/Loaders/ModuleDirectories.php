@@ -2,17 +2,27 @@
 
 namespace App\Loaders;
 
+use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\File;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-trait FindsModuleDirectories
+class ModuleDirectories
 {
+    /** @var list<string>|null found once and shared by the loaders */
+    private ?array $directories = null;
+
+    public function __construct(private readonly Application $app) {}
+
     // Every installed module package and every directory under them and under app/,
     // shallowest first. Only packages installed through Composer are found, so a
     // module is added with "composer require" and taken out with "composer remove".
-    private function directories(): array
+    public function all(): array
     {
+        if ($this->directories !== null) {
+            return $this->directories;
+        }
+
         $vendor = $this->app->basePath((require __DIR__.'/config.php')['packages']);
 
         // Path packages are symlinked into vendor/; the real folder is the module
@@ -30,6 +40,6 @@ trait FindsModuleDirectories
                 ->all());
         }
 
-        return $directories;
+        return $this->directories = $directories;
     }
 }

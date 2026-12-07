@@ -5,7 +5,6 @@ namespace App\Loaders;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOneOrMany;
-use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use ReflectionClass;
@@ -14,8 +13,6 @@ use Throwable;
 
 class ModelsLoader
 {
-    use FindsModuleDirectories;
-
     /** @var list<class-string<Model>> models whose relations are loaded */
     private array $models = [];
 
@@ -25,14 +22,14 @@ class ModelsLoader
     /** @var list<string> registered inverse relations, as "Parent::relation" */
     private array $relations = [];
 
-    public function __construct(private readonly Application $app) {}
+    public function __construct(private readonly ModuleDirectories $directories) {}
 
     public function load(): void
     {
         $conventions = require __DIR__.'/config.php';
         $found = [];
 
-        foreach ($this->directories() as $directory) {
+        foreach ($this->directories->all() as $directory) {
             foreach ($conventions['models'] as $pattern) {
                 foreach (File::glob($directory.DIRECTORY_SEPARATOR.$pattern) as $file) {
                     if (($model = $this->modelClass($file)) !== null) {
