@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9d24ff6a4b1c3bb394825c2608309915",
+    "content-hash": "593dfa27b968319e80e506b19951a67f",
     "packages": [
         {
             "name": "brick/math",
@@ -3371,10 +3371,13 @@
             "dist": {
                 "type": "path",
                 "url": "modules/sites",
-                "reference": "ac46af4151ffaf276046f2c6141a082550f0b97a"
+                "reference": "555cad215d38feeaa825d1e76725f9d9f4c4ed7e"
             },
             "require": {
-                "php": "^8.3"
+                "laravel/framework": "^13.0",
+                "php": "^8.3",
+                "pull/support": "^1.0",
+                "stancl/tenancy": "^3.10"
             },
             "type": "library",
             "extra": {
@@ -3393,6 +3396,33 @@
                 "proprietary"
             ],
             "description": "Sites and departments module.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "pull/support",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/pull-support",
+                "reference": "22aa2e1b1613319cddec554cb79790ac8ccfa3fa"
+            },
+            "require": {
+                "laravel/framework": "^13.0",
+                "php": "^8.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Pull\\Support\\": "src/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Shared helpers for the pull/* modules (local stub of the private package).",
             "transport-options": {
                 "symlink": true,
                 "relative": true

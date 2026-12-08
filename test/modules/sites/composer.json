@@ -5,7 +5,10 @@
     "license": "proprietary",
     "version": "1.0.0",
     "require": {
-        "php": "^8.3"
+        "php": "^8.3",
+        "laravel/framework": "^13.0",
+        "pull/support": "^1.0",
+        "stancl/tenancy": "^3.10"
     },
     "autoload": {
         "psr-4": {
