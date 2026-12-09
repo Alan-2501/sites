@@ -1,0 +1,25 @@
+{
+    "name": "pull/sites",
+    "description": "Sites and departments module.",
+    "type": "library",
+    "license": "proprietary",
+    "version": "1.0.0",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.0",
+        "pull/support": "^1.0",
+        "stancl/tenancy": "^3.10"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\Sites\\": ""
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "App\\Sites\\SitesServiceProvider"
+            ]
+        }
+    }
+}

@@ -2,6 +2,9 @@
 
 // Conventional locations inside a module, relative to the module folder
 return [
+    // Where Composer installs the module packages (pull/*), relative to the project
+    'packages' => 'vendor/pull',
+
     // Route files. Each file declares its own prefix and middleware (tenancy, auth).
     'routes' => [
         'Routes/',

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "475b6c03d5bc140119a91caf225b8557",
+    "content-hash": "593dfa27b968319e80e506b19951a67f",
     "packages": [
         {
             "name": "brick/math",
@@ -3364,6 +3364,69 @@
                 "source": "https://github.com/bobthecow/psysh/tree/v0.12.24"
             },
             "time": "2026-06-29T15:41:09+00:00"
+        },
+        {
+            "name": "pull/sites",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "modules/sites",
+                "reference": "555cad215d38feeaa825d1e76725f9d9f4c4ed7e"
+            },
+            "require": {
+                "laravel/framework": "^13.0",
+                "php": "^8.3",
+                "pull/support": "^1.0",
+                "stancl/tenancy": "^3.10"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "App\\Sites\\SitesServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "App\\Sites\\": ""
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Sites and departments module.",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "pull/support",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "packages/pull-support",
+                "reference": "22aa2e1b1613319cddec554cb79790ac8ccfa3fa"
+            },
+            "require": {
+                "laravel/framework": "^13.0",
+                "php": "^8.3"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Pull\\Support\\": "src/"
+                }
+            },
+            "license": [
+                "proprietary"
+            ],
+            "description": "Shared helpers for the pull/* modules (local stub of the private package).",
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
         },
         {
             "name": "radebatz/type-info-extras",
